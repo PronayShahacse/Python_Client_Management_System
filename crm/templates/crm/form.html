@@ -1,0 +1,36 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ page_title }} | ClientFlow{% endblock %}
+{% block header %}{{ page_title }}{% endblock %}
+{% block content %}
+<section class="form-card">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">Workspace form</p>
+            <h3>{{ page_title }}</h3>
+        </div>
+    </div>
+    <form method="post" class="stack-form">
+        {% csrf_token %}
+        {% for field in form %}
+            <div class="form-row">
+                <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+                {{ field }}
+                {% if field.help_text %}
+                    <small>{{ field.help_text }}</small>
+                {% endif %}
+                {% for error in field.errors %}
+                    <small class="error-text">{{ error }}</small>
+                {% endfor %}
+            </div>
+        {% endfor %}
+        {% for error in form.non_field_errors %}
+            <p class="error-text">{{ error }}</p>
+        {% endfor %}
+        <div class="form-actions">
+            <button type="submit" class="btn btn-primary">{{ submit_label }}</button>
+            <a class="btn btn-secondary" href="javascript:history.back()">Cancel</a>
+        </div>
+    </form>
+</section>
+{% endblock %}

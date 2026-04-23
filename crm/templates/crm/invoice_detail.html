@@ -1,0 +1,69 @@
+{% extends 'base.html' %}
+
+{% block title %}{{ object.invoice_number }} | ClientFlow{% endblock %}
+{% block header %}Invoice {{ object.invoice_number }}{% endblock %}
+{% block content %}
+<section class="content-grid invoice-grid">
+    <article class="panel wide">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Invoice summary</p>
+                <h3>{{ object.client.company }}</h3>
+            </div>
+            <a class="primary-link" href="{% url 'invoice-item-add' object.pk %}">Add Item</a>
+        </div>
+        <div class="invoice-meta">
+            <div><span>Contact</span><strong>{{ object.client.name }}</strong></div>
+            <div><span>Project</span><strong>{{ object.project.name|default:'General billing' }}</strong></div>
+            <div><span>Issued</span><strong>{{ object.issue_date }}</strong></div>
+            <div><span>Due</span><strong>{{ object.due_date }}</strong></div>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Description</th>
+                        <th>Qty</th>
+                        <th>Unit price</th>
+                        <th>Total</th>
+                        <th></th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for item in object.items.all %}
+                        <tr>
+                            <td>{{ item.description }}</td>
+                            <td>{{ item.quantity }}</td>
+                            <td>${{ item.unit_price }}</td>
+                            <td>${{ item.line_total }}</td>
+                            <td class="actions">
+                                <a href="{% url 'invoice-item-edit' item.pk %}">Edit</a>
+                                <a href="{% url 'invoice-item-delete' item.pk %}">Delete</a>
+                            </td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">Add line items to calculate the invoice total.</td></tr>
+                    {% endfor %}
+                </tbody>
+                <tfoot>
+                    <tr>
+                        <td colspan="3">Grand total</td>
+                        <td colspan="2">${{ object.total_amount }}</td>
+                    </tr>
+                </tfoot>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Notes</p>
+                <h3>Billing information</h3>
+            </div>
+            <a href="{% url 'invoice-edit' object.pk %}">Edit Invoice</a>
+        </div>
+        <p class="invoice-notes">{{ object.notes|default:'No notes added.' }}</p>
+    </article>
+</section>
+{% endblock %}

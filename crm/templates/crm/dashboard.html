@@ -1,0 +1,125 @@
+{% extends 'base.html' %}
+
+{% block title %}Dashboard | ClientFlow{% endblock %}
+{% block header %}Dashboard Overview{% endblock %}
+{% block content %}
+<section class="stats-grid">
+    <article class="stat-card">
+        <p>Total Clients</p>
+        <h3>{{ client_count }}</h3>
+        <span>Active relationships managed</span>
+    </article>
+    <article class="stat-card">
+        <p>Total Projects</p>
+        <h3>{{ project_count }}</h3>
+        <span>Across all client portfolios</span>
+    </article>
+    <article class="stat-card">
+        <p>Total Invoices</p>
+        <h3>{{ invoice_count }}</h3>
+        <span>Invoices issued and tracked</span>
+    </article>
+    <article class="stat-card highlight">
+        <p>Total Earnings</p>
+        <h3>${{ earnings }}</h3>
+        <span>Calculated from invoice items</span>
+    </article>
+</section>
+
+<section class="content-grid">
+    <article class="panel wide">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Pipeline</p>
+                <h3>Recent projects</h3>
+            </div>
+            <a href="{% url 'project-add' %}">Add Project</a>
+        </div>
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Project</th>
+                        <th>Client</th>
+                        <th>Status</th>
+                        <th>Budget</th>
+                        <th>Due</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for project in recent_projects %}
+                        <tr>
+                            <td>{{ project.name }}</td>
+                            <td>{{ project.client.company }}</td>
+                            <td><span class="status-badge">{{ project.status }}</span></td>
+                            <td>${{ project.budget }}</td>
+                            <td>{{ project.due_date|default:'-' }}</td>
+                        </tr>
+                    {% empty %}
+                        <tr><td colspan="5">No projects yet.</td></tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Activity</p>
+                <h3>Newest clients</h3>
+            </div>
+            <a href="{% url 'client-add' %}">Add Client</a>
+        </div>
+        <ul class="simple-list">
+            {% for client in recent_clients %}
+                <li>
+                    <strong>{{ client.company }}</strong>
+                    <span>{{ client.name }}</span>
+                </li>
+            {% empty %}
+                <li>No clients yet.</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Finance</p>
+                <h3>Recent invoices</h3>
+            </div>
+            <a href="{% url 'invoice-list' %}">View All</a>
+        </div>
+        <ul class="simple-list">
+            {% for invoice in recent_invoices %}
+                <li>
+                    <strong>{{ invoice.invoice_number }}</strong>
+                    <span>{{ invoice.client.company }} · ${{ invoice.total_amount }}</span>
+                </li>
+            {% empty %}
+                <li>No invoices yet.</li>
+            {% endfor %}
+        </ul>
+    </article>
+
+    <article class="panel">
+        <div class="panel-header">
+            <div>
+                <p class="eyebrow">Status</p>
+                <h3>Project breakdown</h3>
+            </div>
+        </div>
+        <ul class="simple-list">
+            {% for row in project_status_summary %}
+                <li>
+                    <strong>{{ row.status }}</strong>
+                    <span>{{ row.total }} project{{ row.total|pluralize }}</span>
+                </li>
+            {% empty %}
+                <li>No project data available.</li>
+            {% endfor %}
+        </ul>
+    </article>
+</section>
+{% endblock %}

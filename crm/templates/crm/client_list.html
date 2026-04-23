@@ -1,0 +1,46 @@
+{% extends 'base.html' %}
+
+{% block title %}Clients | ClientFlow{% endblock %}
+{% block header %}Client Management{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">Clients</p>
+            <h3>Manage all client accounts</h3>
+        </div>
+        <a class="primary-link" href="{% url 'client-add' %}">Add Client</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Company</th>
+                    <th>Contact</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Projects</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for client in clients %}
+                    <tr>
+                        <td>{{ client.company }}</td>
+                        <td>{{ client.name }}</td>
+                        <td>{{ client.email|default:'-' }}</td>
+                        <td>{{ client.phone|default:'-' }}</td>
+                        <td>{{ client.projects.count }}</td>
+                        <td class="actions">
+                            <a href="{% url 'client-edit' client.pk %}">Edit</a>
+                            <a href="{% url 'client-delete' client.pk %}">Delete</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="6">No clients have been added yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

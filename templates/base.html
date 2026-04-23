@@ -1,0 +1,63 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}CRM Dashboard{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/styles.css' %}">
+</head>
+<body>
+    <div class="app-shell">
+        {% if user.is_authenticated %}
+            <aside class="sidebar" id="sidebar">
+                <div class="brand">
+                    <div class="brand-mark">C</div>
+                    <div>
+                        <h1>ClientFlow</h1>
+                        <p>Management Suite</p>
+                    </div>
+                </div>
+                <nav class="nav-links">
+                    <a href="{% url 'dashboard' %}" class="{% if request.resolver_match.url_name == 'dashboard' %}active{% endif %}">Dashboard</a>
+                    <a href="{% url 'client-list' %}" class="{% if 'client' in request.resolver_match.url_name %}active{% endif %}">Clients</a>
+                    <a href="{% url 'project-list' %}" class="{% if 'project' in request.resolver_match.url_name %}active{% endif %}">Projects</a>
+                    <a href="{% url 'invoice-list' %}" class="{% if 'invoice' in request.resolver_match.url_name %}active{% endif %}">Invoices</a>
+                </nav>
+                <div class="sidebar-footer">
+                    <p>Signed in as</p>
+                    <strong>{{ user.username }}</strong>
+                    <form method="post" action="{% url 'logout' %}">
+                        {% csrf_token %}
+                        <button type="submit" class="logout-btn">Logout</button>
+                    </form>
+                </div>
+            </aside>
+        {% endif %}
+
+        <main class="main-content {% if not user.is_authenticated %}auth-layout{% endif %}">
+            {% if user.is_authenticated %}
+                <header class="topbar">
+                    <button class="menu-toggle" type="button" data-menu-toggle>Menu</button>
+                    <div>
+                        <p class="eyebrow">Professional CRM workspace</p>
+                        <h2>{% block header %}Dashboard{% endblock %}</h2>
+                    </div>
+                    <a class="primary-link" href="{% url 'invoice-add' %}">New Invoice</a>
+                </header>
+            {% endif %}
+
+            {% if messages %}
+                <section class="messages">
+                    {% for message in messages %}
+                        <div class="message {{ message.tags }}">{{ message }}</div>
+                    {% endfor %}
+                </section>
+            {% endif %}
+
+            {% block content %}{% endblock %}
+        </main>
+    </div>
+    <script src="{% static 'js/app.js' %}"></script>
+</body>
+</html>

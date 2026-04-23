@@ -1,0 +1,41 @@
+from django.urls import path
+
+from .views import (
+    ClientCreateView,
+    ClientDeleteView,
+    ClientListView,
+    ClientUpdateView,
+    DashboardView,
+    InvoiceCreateView,
+    InvoiceDeleteView,
+    InvoiceDetailView,
+    InvoiceItemCreateView,
+    InvoiceItemDeleteView,
+    InvoiceItemUpdateView,
+    InvoiceListView,
+    InvoiceUpdateView,
+    ProjectCreateView,
+    ProjectDeleteView,
+    ProjectListView,
+    ProjectUpdateView,
+)
+
+urlpatterns = [
+    path('', DashboardView.as_view(), name='dashboard'),
+    path('clients/', ClientListView.as_view(), name='client-list'),
+    path('clients/add/', ClientCreateView.as_view(), name='client-add'),
+    path('clients/<int:pk>/edit/', ClientUpdateView.as_view(), name='client-edit'),
+    path('clients/<int:pk>/delete/', ClientDeleteView.as_view(), name='client-delete'),
+    path('projects/', ProjectListView.as_view(), name='project-list'),
+    path('projects/add/', ProjectCreateView.as_view(), name='project-add'),
+    path('projects/<int:pk>/edit/', ProjectUpdateView.as_view(), name='project-edit'),
+    path('projects/<int:pk>/delete/', ProjectDeleteView.as_view(), name='project-delete'),
+    path('invoices/', InvoiceListView.as_view(), name='invoice-list'),
+    path('invoices/add/', InvoiceCreateView.as_view(), name='invoice-add'),
+    path('invoices/<int:pk>/', InvoiceDetailView.as_view(), name='invoice-detail'),
+    path('invoices/<int:pk>/edit/', InvoiceUpdateView.as_view(), name='invoice-edit'),
+    path('invoices/<int:pk>/delete/', InvoiceDeleteView.as_view(), name='invoice-delete'),
+    path('invoices/<int:invoice_pk>/items/add/', InvoiceItemCreateView.as_view(), name='invoice-item-add'),
+    path('invoice-items/<int:pk>/edit/', InvoiceItemUpdateView.as_view(), name='invoice-item-edit'),
+    path('invoice-items/<int:pk>/delete/', InvoiceItemDeleteView.as_view(), name='invoice-item-delete'),
+]

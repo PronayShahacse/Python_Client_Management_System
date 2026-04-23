@@ -1,0 +1,48 @@
+{% extends 'base.html' %}
+
+{% block title %}Invoices | ClientFlow{% endblock %}
+{% block header %}Invoice Management{% endblock %}
+{% block content %}
+<section class="panel">
+    <div class="panel-header">
+        <div>
+            <p class="eyebrow">Invoices</p>
+            <h3>Generate and review invoices</h3>
+        </div>
+        <a class="primary-link" href="{% url 'invoice-add' %}">Create Invoice</a>
+    </div>
+    <div class="table-wrap">
+        <table>
+            <thead>
+                <tr>
+                    <th>Invoice #</th>
+                    <th>Client</th>
+                    <th>Project</th>
+                    <th>Issue date</th>
+                    <th>Due date</th>
+                    <th>Total</th>
+                    <th></th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for invoice in invoices %}
+                    <tr>
+                        <td><a href="{% url 'invoice-detail' invoice.pk %}">{{ invoice.invoice_number }}</a></td>
+                        <td>{{ invoice.client.company }}</td>
+                        <td>{{ invoice.project.name|default:'-' }}</td>
+                        <td>{{ invoice.issue_date }}</td>
+                        <td>{{ invoice.due_date }}</td>
+                        <td>${{ invoice.total_amount }}</td>
+                        <td class="actions">
+                            <a href="{% url 'invoice-edit' invoice.pk %}">Edit</a>
+                            <a href="{% url 'invoice-delete' invoice.pk %}">Delete</a>
+                        </td>
+                    </tr>
+                {% empty %}
+                    <tr><td colspan="7">No invoices created yet.</td></tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}
